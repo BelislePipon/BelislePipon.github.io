@@ -162,6 +162,64 @@
   <div class="wrap">
     <a class="big" href="mailto:jc_bp@sfu.ca">jc_bp@sfu.ca</a>
     <p class="press">Journalists can reach me in English or French.</p>
+
+    <div class="drawers">
+      <details class="drawer" id="bios">
+        <summary>Bios and photo</summary>
+        <div class="drawer-body kitgrid">
+          <div>
+            <div class="fbio">
+              <div class="fbio-h">
+                <h3>Short bio<span>30 words</span></h3>
+                <button class="copy" type="button" data-copy="bio-30" aria-label="Copy the short bio">Copy</button>
+              </div>
+              <p id="bio-30">Jean-Christophe Bélisle-Pipon is a bioethicist and assistant professor of health ethics at Simon Fraser University, where he directs the alethics lab. He studies how AI is governed in health care.</p>
+            </div>
+            <div class="fbio">
+              <div class="fbio-h">
+                <h3>Long bio<span>100 words</span></h3>
+                <button class="copy" type="button" data-copy="bio-100" aria-label="Copy the long bio">Copy</button>
+              </div>
+              <p id="bio-100">Jean-Christophe Bélisle-Pipon is a bioethicist and assistant professor of health ethics at Simon Fraser University, where he directs the alethics lab. A Michael Smith Health Research BC Scholar, he studies how AI is governed in health care. His lab audits how chatbots answer health questions, and he led the working group that advised the Canadian Institutes of Health Research on AI in grant applications and peer review. Trained in physics, he spent six years at Pfizer, earned a PhD at the Université de Montréal and was a postdoctoral fellow at Harvard Law School. He is an AI columnist for Radio-Canada.</p>
+            </div>
+            <p class="fnote">The bios in French are on the <a href="/fr/#bios" hreflang="fr">French page</a>.</p>
+          </div>
+          <div class="fkit">
+            <img src="/img/jc-900.jpg" width="900" height="900" alt="Jean-Christophe Bélisle-Pipon" loading="lazy">
+            <p class="dl"><a href="/img/jc-1410.jpg" download="Jean-Christophe-Belisle-Pipon-photo-Gaetan-Nerincx.jpg">Download the photo</a> (JPG)</p>
+            <p class="credit">Photo: Gaëtan Nerincx</p>
+            <dl>
+              <dt>Name and title</dt><dd><span class="nw">Jean-Christophe</span> <span class="nw">Bélisle-Pipon</span>, assistant professor of health ethics, Simon Fraser University</dd>
+              <dt>Say my name</dt><dd><span class="nw">zhah(n)</span> <span class="nw">kree-STOFF</span> <span class="nw">bay-LEEL</span> <span class="nw">pee-PAW(N)</span>. The (n) is nasal, as in French, with no n sound.</dd>
+              <dt>Languages</dt><dd>English and French</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+
+      <details class="drawer" id="media">
+        <summary>Media that frequently interview me</summary>
+        <div class="drawer-body">
+          <p class="fline">Since 2025, I have been a columnist on AI and society for ICI Première (Radio-Canada), in British Columbia and Yukon, and since 2026 also in Alberta, Saskatchewan and the Northwest Territories.</p>
+          <ul class="outlets">
+            <li>Radio-Canada</li>
+            <li>CBC <span class="what">(radio, TV)</span></li>
+            <li>Global News</li>
+            <li>CTV News</li>
+            <li>Al Jazeera</li>
+            <li>The Globe and Mail</li>
+            <li lang="fr">La Presse</li>
+            <li lang="fr">Le Monde</li>
+            <li lang="es">El País</li>
+            <li>MIT Technology Review</li>
+            <li>Nature</li>
+            <li>Science</li>
+            <li lang="fr">Québec Science</li>
+          </ul>
+          <p class="fline last">I comment on AI chatbots and mental health, what AI companies owe their users, AI regulation, AI in care, health data and AI in research.</p>
+        </div>
+      </details>
+    </div>
     <ul class="say">
       <li>Read my papers on <a href="https://scholar.google.com/citations?user=VbagsygAAAAJ">Google Scholar</a></li>
       <li>See my faculty page at <a href="https://www.sfu.ca/fhs/about/people/profiles/jean-christophe-belisle-pipon.html">SFU</a></li>
@@ -176,5 +234,25 @@
     </div>
   </div>
 </footer>
+<script>
+// Copy buttons for the bios.
+document.querySelectorAll(".copy").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var text = document.getElementById(button.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy"; }, 2000);
+    });
+  });
+});
+// A link to #bios or #media opens that box.
+function openFromHash() {
+  var target = location.hash && document.getElementById(location.hash.slice(1));
+  var box = target && target.closest("details");
+  if (box) box.open = true;
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+</script>
 </body>
 </html>

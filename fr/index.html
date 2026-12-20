@@ -162,6 +162,63 @@
   <div class="wrap">
     <a class="big" href="mailto:jc_bp@sfu.ca">jc_bp@sfu.ca</a>
     <p class="press">Les journalistes peuvent me joindre en français ou en anglais.</p>
+
+    <div class="drawers">
+      <details class="drawer" id="bios">
+        <summary>Biographies et photo</summary>
+        <div class="drawer-body kitgrid">
+          <div>
+            <div class="fbio">
+              <div class="fbio-h">
+                <h3>Biographie courte<span>30 mots</span></h3>
+                <button class="copy" type="button" data-copy="bio-30" aria-label="Copier la biographie courte">Copier</button>
+              </div>
+              <p id="bio-30">Jean-Christophe Bélisle-Pipon est bioéthicien et professeur adjoint en éthique de la santé à l’Université Simon Fraser, où il dirige l’alethics lab. Il étudie la gouvernance de l’intelligence artificielle en santé.</p>
+            </div>
+            <div class="fbio">
+              <div class="fbio-h">
+                <h3>Biographie longue<span>100 mots</span></h3>
+                <button class="copy" type="button" data-copy="bio-100" aria-label="Copier la biographie longue">Copier</button>
+              </div>
+              <p id="bio-100">Jean-Christophe Bélisle-Pipon est bioéthicien et professeur adjoint en éthique de la santé à l’Université Simon Fraser, où il dirige l’alethics lab. Chercheur-boursier Michael Smith Health Research BC, il étudie la gouvernance de l’IA en santé. Son labo évalue les réponses des agents conversationnels aux questions de santé. Il a dirigé le groupe de travail qui a conseillé les IRSC sur l’IA dans les demandes de subvention et leur évaluation. Formé en physique, il a travaillé six ans chez Pfizer avant un doctorat à l’Université de Montréal et un postdoctorat à la Harvard Law School. Il est chroniqueur IA à Radio-Canada.</p>
+            </div>
+            <p class="fnote">Les biographies en anglais sont sur la <a href="/#bios" hreflang="en">page en anglais</a>.</p>
+          </div>
+          <div class="fkit">
+            <img src="/img/jc-900.jpg" width="900" height="900" alt="Jean-Christophe Bélisle-Pipon" loading="lazy">
+            <p class="dl"><a href="/img/jc-1410.jpg" download="Jean-Christophe-Belisle-Pipon-photo-Gaetan-Nerincx.jpg">Télécharger la photo</a> (JPG)</p>
+            <p class="credit">Photo&nbsp;: Gaëtan Nerincx</p>
+            <dl>
+              <dt>Nom et titre</dt><dd><span class="nw">Jean-Christophe</span> <span class="nw">Bélisle-Pipon</span>, professeur adjoint en éthique de la santé, Université Simon Fraser</dd>
+              <dt>Langues</dt><dd>Français et anglais</dd>
+            </dl>
+          </div>
+        </div>
+      </details>
+
+      <details class="drawer" id="media">
+        <summary>Médias qui m’interviewent souvent</summary>
+        <div class="drawer-body">
+          <p class="fline">Depuis 2025, je suis chroniqueur IA et société à ICI Première (Radio-Canada) en Colombie-Britannique et au Yukon, et depuis 2026 aussi en Alberta, en Saskatchewan et dans les Territoires du Nord-Ouest.</p>
+          <ul class="outlets">
+            <li>Radio-Canada</li>
+            <li>CBC <span class="what">(radio, télé)</span></li>
+            <li lang="en">Global News</li>
+            <li lang="en">CTV News</li>
+            <li>Al Jazeera</li>
+            <li lang="en">The Globe and Mail</li>
+            <li>La Presse</li>
+            <li>Le Monde</li>
+            <li lang="es">El País</li>
+            <li lang="en">MIT Technology Review</li>
+            <li lang="en">Nature</li>
+            <li lang="en">Science</li>
+            <li>Québec Science</li>
+          </ul>
+          <p class="fline last">Je commente les agents conversationnels et la santé mentale, ce que les entreprises d’IA doivent à leurs utilisateurs, la réglementation de l’IA, l’IA dans les soins, les données de santé et l’IA en recherche.</p>
+        </div>
+      </details>
+    </div>
     <ul class="say">
       <li>Lire mes articles sur <a href="https://scholar.google.com/citations?user=VbagsygAAAAJ">Google Scholar</a></li>
       <li>Voir mon profil à <a href="https://www.sfu.ca/fhs/about/people/profiles/jean-christophe-belisle-pipon.html">SFU</a></li>
@@ -176,5 +233,25 @@
     </div>
   </div>
 </footer>
+<script>
+// Boutons pour copier les biographies.
+document.querySelectorAll(".copy").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var text = document.getElementById(button.dataset.copy).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      button.textContent = "Copié";
+      setTimeout(function () { button.textContent = "Copier"; }, 2000);
+    });
+  });
+});
+// Un lien vers #bios ou #media ouvre la boîte.
+function openFromHash() {
+  var target = location.hash && document.getElementById(location.hash.slice(1));
+  var box = target && target.closest("details");
+  if (box) box.open = true;
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+</script>
 </body>
 </html>
