@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://belislepipon.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belislepipon.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://belislepipon.github.io/fr/"/>
+    <loc>https://belislepipon.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belislepipon.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://belislepipon.com/fr/"/>
   </url>
   <url>
-    <loc>https://belislepipon.github.io/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://belislepipon.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://belislepipon.github.io/fr/"/>
+    <loc>https://belislepipon.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://belislepipon.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://belislepipon.com/fr/"/>
   </url>
 </urlset>
