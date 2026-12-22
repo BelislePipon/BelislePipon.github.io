@@ -296,6 +296,9 @@ html[lang="fr"] .topics { font-size: clamp(1.2rem, 0.95rem + 0.7vw, 1.45rem); }
 .outlets li:last-child { margin-right: 0; }
 .outlets li:nth-child(even) { color: var(--accent); }
 .outlets .what { font-size: 0.72em; font-weight: 450; letter-spacing: 0; }
+/* The Radio-Canada column line follows the list of outlets */
+.outlets + .fline { margin: 1.6rem 0 0; }
+.outlets + .fline + .fline.last { margin-top: 0.9rem; }
 
 @media print {
   .drawers { display: none; }
